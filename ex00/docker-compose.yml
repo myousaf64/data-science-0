@@ -25,6 +25,10 @@ services:
       POSTGRES_INITDB_ARGS: --data-checksums
     ports:
       - "127.0.0.1:5432:5432"
+    # Docker gives a container 64 MB of shared memory. A parallel scan
+    # over the twenty million rows of this piscine needs more, and runs
+    # out with "could not resize shared memory segment".
+    shm_size: 1gb
     volumes:
       - piscineds-data:/var/lib/postgresql/data
     healthcheck:
