@@ -10,7 +10,9 @@ docker compose -f ex00/docker-compose.yml up -d
 docker compose -f ex01/docker-compose.yml up -d
 ```
 
-Then open <http://localhost:8080>.
+Then open <http://localhost:8080>. Server mode is off, so pgAdmin
+opens straight away. If it ever asks, the login is
+`admin@example.com` with the password `mysecretpassword`.
 
 ## Connect to the database
 
