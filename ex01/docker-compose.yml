@@ -1,0 +1,35 @@
+# Exercise 01: a graphical client to browse the database.
+#
+# pgAdmin joins the network created by exercise 00, so it reaches the
+# database by the host name "postgres".
+#
+#   docker compose -f ex00/docker-compose.yml up -d
+#   docker compose -f ex01/docker-compose.yml up -d
+#   open http://localhost:8080
+
+name: piscineds-admin
+
+services:
+  pgadmin:
+    image: dpage/pgadmin4:8.11
+    container_name: piscineds-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-mysecretpassword}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - piscineds-pgadmin:/var/lib/pgadmin
+    networks:
+      - piscineds
+
+volumes:
+  piscineds-pgadmin:
+    name: piscineds-pgadmin
+
+networks:
+  piscineds:
+    name: piscineds
+    external: true
