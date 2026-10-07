@@ -1,0 +1,44 @@
+# Exercise 00: the PostgreSQL database of the piscine.
+#
+# Start it with:
+#   docker compose -f ex00/docker-compose.yml up -d
+#
+# Then connect with the command the subject asks for:
+#   psql -U myousaf -d piscineds -h localhost -W
+#   mysecretpassword
+#
+# The values below have defaults, so a fresh clone runs with no setup.
+# Copy .env.example to .env to override them.
+
+name: piscineds
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    container_name: piscineds-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-myousaf}
+      POSTGRES_DB: ${POSTGRES_DB:-piscineds}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mysecretpassword}
+      # Keep the index and sort work high: the piscine loads 1.5 GB.
+      POSTGRES_INITDB_ARGS: --data-checksums
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - piscineds-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - piscineds
+
+volumes:
+  piscineds-data:
+    name: piscineds-data
+
+networks:
+  piscineds:
+    name: piscineds
